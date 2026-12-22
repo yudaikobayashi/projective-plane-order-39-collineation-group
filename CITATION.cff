@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "The collineation group of a projective plane of order 39"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+abstract: "Let P be a projective plane of order 39 (none is known). Every collineation group of P is solvable or isomorphic to SL(2,5), SL(2,5) x Z19 or SL(2,19). Collineations of prime order have order 2, 3, 5, 7, 13, 17, 19 or 37 with explicitly listed fixed structures (elations of order 3 and 13 are not excluded); a Sylow 2-subgroup is 1, Z2, Z4, Z8 or Q8; the Sylow p-subgroups for p = 37, 17, 7 have order at most p, for p = 5 and 19 they are elementary abelian of rank at most 2, for p = 13 of order at most 169, and for p = 3 of order at most 81 and exponent at most 9. All proofs are by hand; a short program repeats the arithmetic. The three non-solvable groups are not excluded. Derivations and programs were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+date-released: 2026-12-23
+url: "https://github.com/yudaikobayashi/projective-plane-order-39-collineation-group"
+repository-code: "https://github.com/yudaikobayashi/projective-plane-order-39-collineation-group"
+license:
+  - "CC-BY-4.0"
+  - "MIT"
+keywords:
+  - "projective plane"
+  - "order 39"
+  - "collineation group"
+  - "solvable"
+  - "Sylow subgroup"
+  - "homology"
+  - "elation"
+  - "SL(2,5)"
+preferred-citation:
+  type: generic
+  title: "The collineation group of a projective plane of order 39"
+  authors:
+    - family-names: "Kobayashi"
+      given-names: "Yudai"
+  year: 2026
+  url: "https://github.com/yudaikobayashi/projective-plane-order-39-collineation-group"
+  notes: "Not peer reviewed"

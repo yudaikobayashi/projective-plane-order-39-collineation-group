@@ -1,0 +1,374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The collineation group of a projective plane of order 39},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes},pdfkeywords={projective plane, order 39, collineation group, Sylow subgroup, homology, elation, SL(2,5), Brauer-Suzuki, Gorenstein-Walter, Lenz, Block, Hughes}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\repourl}{https://github.com/yudaikobayashi/projective-plane-order-39-collineation-group}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PGammaL}{\mathrm{P\Gamma L}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\hil}[2]{(#1,#2)}
+\emergencystretch=2em
+
+\title{The collineation group of a projective plane of order 39}
+\author{Yudai Kobayashi}
+\date{December 2026\\[4pt]\small Not peer reviewed. \url{\repourl}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Pi$ be a projective plane of order $39$ (none is known; $39\equiv3\pmod4$, so the Bruck--Ryser theorem does not apply). We determine the possible fixed structures of collineations of prime order; in particular the prime divisors of $|\Aut\Pi|$ lie in $\{2,3,5,7,13,17,19,37\}$. A Sylow $2$-subgroup of any collineation group of $\Pi$ is $1$, $\Z_2$, $\Z_4$, $\Z_8$ or the quaternion group $Q_8$. For odd $p$ the Sylow $p$-subgroups are bounded: they are cyclic of order at most $p$ for $p=7,17,37$; elementary abelian of order at most $25$ for $p=5$; $1$, $\Z_{19}$ or $\Z_{19}^2$ for $p=19$; $1$, $\Z_{13}$, $\Z_{169}$ or $\Z_{13}^2$ for $p=13$; and of order at most $81$ and exponent at most $9$ for $p=3$. The main result is that every collineation group of $\Pi$ is solvable or isomorphic to one of $\SL(2,5)$, $\SL(2,5)\times\Z_{19}$, $\SL(2,19)$, of orders $120$, $2280$, $6840$. Unlike the orders $15$ and $35$, the plane may have elations (of order $3$ and $13$) and a quaternion Sylow $2$-subgroup, so solvability is not automatic; the proof uses the theorems of Brauer--Suzuki and Gorenstein--Walter. All proofs are by hand; a short program repeats the arithmetic. We do not know whether any of the three non-solvable groups can occur.
+\end{abstract}
+
+{\sloppy\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{The collineation group of a projective plane of order 39}, 2026, \url{\repourl} (not peer reviewed).\par}
+
+\section{Introduction and results}\label{s:intro}
+
+A \emph{projective plane of order $n$} has $n^2+n+1$ points and as many lines, $n+1$ points on each line and $n+1$ lines through each point, any two points on exactly one line and any two lines through exactly one point. A \emph{collineation} is a permutation of the points mapping lines to lines; $\Aut\Pi$ is the group of all of them. A \emph{homology} with \emph{centre} $C$ and \emph{axis} $a$ ($C\notin a$) is a collineation $\ne1$ fixing every point of $a$ and every line through $C$, a $(C,a)$-homology; an \emph{elation} is the same with $C\in a$.
+
+Throughout, $\Pi$ is a projective plane of order $n=39=3\cdot13$, with $v=1561=7\cdot223$ points; $n+1=40=2^3\cdot5$ and $n-1=38=2\cdot19$. The order $39$ is not a prime power, and since $39\equiv3\pmod4$ the theorem of Bruck and Ryser~\cite{BR} (which concerns $n\equiv1,2\pmod4$) gives no condition; the existence of a plane of order $39$ is open. We write $\Z_m$ for the cyclic group of order $m$, $Q_8$ for the quaternion group, $D_m$ for the dihedral group of order $2m$, $O(G)$ for the largest normal subgroup of odd order of a group $G$, and $\Fix(g)$ for the set of points fixed by $g$.
+
+We call a collineation \emph{planar} ($P_m$) if its fixed points and lines form a subplane of order $m$; of \emph{flag type $F_a$} with flag $(P,l)$, $P\in l$, if it fixes exactly $a$ points, all on $l$ and including $P$, and exactly $a$ lines, all through $P$ and including $l$ ($F_{40}$ is an elation with centre $P$ and axis $l$); of \emph{antiflag type $A$} if it fixes exactly one point $C$ and one line $l$, and $C\notin l$; of \emph{triangle type $T$} if it fixes exactly three non-collinear points (and the three lines joining them).
+
+\begin{theorem}[prime order]\label{t:prime}
+A collineation of prime order $p$ of $\Pi$ has one of the fixed structures of Table~\ref{tab:types}; in particular $p\in\{2,3,5,7,13,17,19,37\}$. There is no collineation of order $223$, a collineation of order $7$ fixes a subplane of order $4$, and the fixed points of one of order $13$ are collinear.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lll}
+\toprule
+$p$ & fixed structure & fixed points \\
+\midrule
+$2$ & homology & $41$\\
+$3$ & $P_3$; flag type $F_a$, $a\in\{1,4,7,\dots,37\}$; elation ($F_{40}$) & $13$; $a$; $40$\\
+$5$ & $P_4$; antiflag type $A$ & $21$; $1$\\
+$7$ & $P_4$ & $21$\\
+$13$ & flag type $F_a$, $a\in\{1,14,27\}$; elation ($F_{40}$) & $a$; $40$\\
+$17$ & $P_5$ & $31$\\
+$19$ & triangle type $T$; homology & $3$; $41$\\
+$37$ & $P_2$ (Fano subplane) & $7$\\
+\bottomrule
+\end{tabular}
+\caption{Fixed structures of collineations of prime order (Theorem~\ref{t:prime}).}\label{tab:types}
+\end{table}
+
+\begin{theorem}[Sylow $2$-subgroups]\label{t:syl2}
+Let $G$ be a collineation group of $\Pi$. A Sylow $2$-subgroup of $G$ is $1$, $\Z_2$, $\Z_4$, $\Z_8$ or $Q_8$.
+\end{theorem}
+
+\begin{theorem}[odd Sylow subgroups]\label{t:sylodd}
+Let $G$ be a collineation group of $\Pi$ and $P$ a Sylow $p$-subgroup of $G$, $p$ odd.
+\begin{enumerate}
+\item[(a)] For $p=37$, $17$, $7$: $|P|\le p$.
+\item[(b)] For $p=5$: $P\in\{1,\Z_5,\Z_5^2\}$.
+\item[(c)] For $p=19$: $P\in\{1,\Z_{19},\Z_{19}^2\}$.
+\item[(d)] For $p=13$: $P\in\{1,\Z_{13},\Z_{169},\Z_{13}^2\}$. If $w$ has order $169$, then $w^{13}$ is an elation.
+\item[(e)] For $p=3$: $|P|\le81$, $P$ has exponent at most $9$, and $|P|\le27$ if $P$ fixes two points or two lines.
+\end{enumerate}
+In particular $|G|$ divides $2^3\cdot3^4\cdot5^2\cdot7\cdot13^2\cdot17\cdot19^2\cdot37$.
+\end{theorem}
+
+\begin{theorem}[main theorem]\label{t:main}
+Every collineation group $G$ of $\Pi$ is solvable or isomorphic to one of
+\[\SL(2,5)\ (\text{order }120),\qquad \SL(2,5)\times\Z_{19}\ (\text{order }2280),\qquad \SL(2,19)\ (\text{order }6840).\]
+In the three exceptional cases a Sylow $2$-subgroup is $Q_8$, its involution $\sigma$ is central in $G$, and, if $\sigma$ is the $(C,a)$-homology: $G$ fixes $C$ and $a$; the subgroup $L\cong\SL(2,q)$ ($q=5$ or $19$) has two orbits of length $20$ on the points of $a$; every element of order $5$ of $G$ is of antiflag type with antiflag $(C,a)$; the factor $\Z_{19}$ of $\SL(2,5)\times\Z_{19}$ is a group of $(C,a)$-homologies; and the elements of order $19$ of $\SL(2,19)$ are of triangle type.
+\end{theorem}
+
+\begin{corollary}\label{c:aut}
+$\Aut\Pi$ is solvable, or $\Aut\Pi$ is isomorphic to $\SL(2,5)$, $\SL(2,5)\times\Z_{19}$ or $\SL(2,19)$.
+\end{corollary}
+
+For comparison: for order $35$ a Sylow $2$-subgroup is cyclic, so solvability is automatic~\cite{K35}, and for order $15$ solvability is a theorem of Ho (see~\cite{K15}); for order $39$ the quaternion group $Q_8$ survives every test we know, so non-solvable groups have to be treated. They are reduced by the theorem of Brauer and Suzuki~\cite{BS} and the classification of groups with dihedral Sylow $2$-subgroups by Gorenstein and Walter~\cite{GW} to central extensions of $\PSL(2,q)$, and then by geometric arguments to the three groups above. These three groups are \emph{not} excluded here.
+
+\emph{Status.} \textbf{Not peer reviewed.} All proofs are by hand. A first version of the results was re-derived independently twice; the second re-derivation, which is the text of this paper, rewrote every proof from the beginning. It found two gaps in the first version of the proof of Theorem~\ref{t:main} (in the case $r=5$ of Lemma~\ref{l:claimA}, and the case $O_{19}(N)\cong\Z_{361}$, now excluded by Lemma~\ref{l:orders}) and replaced several arguments by shorter ones; it did not change the statements. The program in \texttt{code/} repeats the arithmetic (Hilbert symbols and counts). Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction.
+
+\emph{Relation to the literature.} The tools are classical: the rational congruence of Lenz~\cite{Lenz}, as reported by Block~\cite[\S6]{Block}, its sign-character form, and a Hermitian determinant condition in the spirit of Hughes~\cite{HugI,HugT}, all as stated in our order-$15$ paper~\cite{K15}; Baer's theorem on involutions~\cite{Baer}; Bruck's subplane bound~\cite{Bru}; and the group-theoretic theorems of Burnside, Feit--Thompson~\cite{FT}, Brauer--Suzuki~\cite{BS} and Gorenstein--Walter~\cite{GW}. The nonexistence of a Klein four-group and the bound on the Sylow $2$-subgroup are special cases of~\cite[Theorem~1.2, Proposition~5.3]{K15}, and Lemma~\ref{l:elinv} is also a consequence of~\cite[Theorem~B]{KD}.
+
+The only paper on planes of order $39$ that we found is \v{S}iftar~\cite{Sif} (read in full). It shows that there is no plane of order $39$ with a collineation group $\langle\alpha,\beta,\tau\mid\alpha^{39}=\beta^{39}=\tau^2=1,\ \alpha\beta=\beta\alpha,\ \tau\alpha\tau=\alpha^{-1},\ \tau\beta=\beta\tau\rangle$ with $\alpha$ fixing exactly one point and one line and $\beta$ an elation (a question of Z.~Janko), by reducing to a symmetric $(39,20,10)$ design with a regular group. This group is solvable and is not covered by our results, nor does it cover ours. Kantor~\cite{Kan} determines collineation groups generated by involutory homologies when two commuting involutory homologies have different axes; here two commuting involutions would generate a Klein four-group, which does not exist (Theorem~\ref{t:syl2}), so these results do not apply. According to its zbMATH review (Zbl 0646.51014), Ho~\cite{Ho88} bounds Sylow subgroups of collineation groups of planes of order $pq$ ($p<q$ odd primes) under one of the hypotheses $q<2p$; $q\not\equiv1\pmod p$ and $q<2(p+1)$; $(q/p)=(p/q)=-1$. None of them holds for $(p,q)=(3,13)$ ($13>6$, $13\equiv1\pmod3$, $(13/3)=1$). We could not read that paper itself. We could not read Ho's survey~\cite{Ho90} either. The group $\SL(2,5)$ also appears, by a related route, in Gill's theorem~\cite{Gill} on insoluble point-transitive groups of non-Desarguesian planes. We searched arXiv, zbMATH, Crossref and GitHub (repositories, code and commit messages) for planes of order $39$ and found no other result; we could not read Lenz's paper or Dembowski's book~\cite{Dem}, so we cannot exclude that some statements here are known.
+
+\section{Tools}\label{s:tools}
+
+We use the following results of~\cite{K15}. For a collineation group $G$ and a point orbit $O$, $G_O$ is the stabiliser of a point of $O$.
+
+\begin{itemize}
+\item \cite[Lemmas~2.2, 2.3]{K15} (sign characters). If $\chi\colon G\to\{\pm1\}$ is non-trivial, $\varphi_{\mathcal P}=\bigoplus\langle|O|\rangle$ over the point orbits $O$ with $G_O\le\ker\chi$ and $\varphi_{\mathcal L}$ likewise for line orbits, then $n\varphi_{\mathcal P}\cong\varphi_{\mathcal L}$ over $\Q$. For $\varphi_{\mathcal P}=\varphi_{\mathcal L}=\varphi$ of even dimension $m$ and discriminant $d$ this holds iff $\hil n{(-1)^{m/2}d}_p=1$ for all primes $p$.
+\item \cite[Lemma~2.4]{K15} (Hermitian parity). Let $\chi\colon G\to\mathbb C^\times$ have image of order $d\ge3$, $E=\Q(\zeta_d)$, $E^+$ its real subfield, and let $m$ be the number of point orbits $O$ with $G_O\le\ker\chi$. If $G$ is cyclic and $m$ is odd, then $n$ is a norm from $E$ to $E^+$. (For $G$ of prime order $p$ fixing $f$ points and $\chi$ faithful, $m=(v-f)/p$.)
+\item \cite[Lemma~3.1]{K15}. A collineation fixes as many points as lines; a collineation commuting with $h$ fixes everything singled out by the fixed structure of $h$ (for instance the centre and axis of a homology, the point and line of a flag or antiflag type element).
+\item \cite[Lemma~3.2]{K15} (Baer~\cite{Baer}). For odd non-square $n$ every involution is a homology. A group of $(C,a)$-homologies is semiregular on the $n-1$ points $\ne C$, $\notin a$ of a line through $C$, so its order divides $n-1$. A collineation fixing every point of a line $a$ and a point $C\notin a$ is $1$ or a $(C,a)$-homology.
+\item \cite[Lemma~3.5]{K15}. In a dihedral group $D=\langle y,\sigma\rangle$ of order $2p$, $p$ an odd prime, acting on a set, each orbit of length $p$ contains exactly one fixed point of $\sigma$.
+\item \cite[Lemmas~5.1, 5.2]{K15}. Let $n\equiv3\pmod 4$. If $s$ has order $4$ and $s^2=(C,a)$, then $s$ fixes no point of $a$. If a $2$-group $S$ has a unique involution $(C,a)$, then $S/\langle\sigma\rangle$ acts semiregularly on the points of $a$.
+\end{itemize}
+
+We also use Bruck's theorem~\cite{Bru} (a proper subplane of order $m$ of a plane of order $N$ has $m^2=N$ or $m^2+m\le N$) and the classical fact that projective planes of order $2,3,4,5$ are Desarguesian; $|\PGL(3,2)|=2^3\cdot3\cdot7$, $|\PGammaL(3,4)|=2^7\cdot3^3\cdot5\cdot7$, $|\PGL(3,5)|=2^5\cdot3\cdot5^3\cdot31$.
+
+\begin{lemma}\label{l:norm}
+For $p\in\{5,7,17,19,37,223\}$, $39$ is not a norm from $\Q(\zeta_p)$ to $\Q(\zeta_p)^+$.
+\end{lemma}
+\begin{proof}
+The order of $3$ modulo $p$ is $4,6,16,18,18,222$, even in each case, so $-1\in\langle3\bmod p\rangle$ (for $p=223$: $\bigl(\frac3{223}\bigr)=-\bigl(\frac{223}3\bigr)=-1$, so $3$ is a non-residue and its order has the full $2$-part of $222$). Hence the primes of $\Q(\zeta_p)^+$ above $3$ are inert in $\Q(\zeta_p)$, $39$ has valuation $1$ at them, and $39$ is not a local norm there (as in~\cite[Lemma~2.5]{K15}).
+\end{proof}
+
+For $p=3$ and $p=13$ this fails: $39=6^2+3\cdot1^2$ is a norm from $\Q(\sqrt{-3})$, and $3$ has odd order $3$ modulo $13$. So the Hermitian condition gives no information about elements of order $3$ and $13$; this is why elations of these orders survive.
+
+\begin{lemma}[subplane kernels]\label{l:kernel}
+Let $(p,m)\in\{(3,3),(5,4),(7,4),(17,5),(37,2)\}$, let $z$ be of type $P_m$ and order $p$, and let $K$ be a $p$-group of collineations fixing $\Pi_z=\Fix(z)$ pointwise. Then every non-trivial element of $K$ has fixed set exactly $\Pi_z$, $K$ acts semiregularly on the $39-m$ points outside $\Pi_z$ of each line of $\Pi_z$, and $|K|$ divides $39-m$.
+\end{lemma}
+\begin{proof}
+Let $1\ne g\in K$ and $h$ a power of $g$ of order $p$. $\Fix(h)\supseteq\Fix(g)\supseteq\Pi_z$ contains a quadrangle, so by Table~\ref{tab:types} $h$ is planar of type $P_m$ (the only planar type of order $p$), and $\Fix(h)$, a subplane of order $m$ containing one of order $m$, equals $\Pi_z$. So $\Fix(g)=\Pi_z$. A line of $\Pi_z$ is $K$-invariant, and its $40-(m+1)$ points outside $\Pi_z$ have trivial stabilisers in $K$.
+\end{proof}
+
+(Lemma~\ref{l:kernel} uses Theorem~\ref{t:prime}, which is proved independently of it.)
+
+\begin{lemma}[inverted elements]\label{l:inv}
+Let $\sigma$ be a $(C,a)$-homology of order $2$ and $y$ a collineation with $\sigma y\sigma=y^{-1}$ that fixes $C$ and $a$. Then $y^2$ is $1$ or a $(C,a)$-homology; in particular the order of $y^2$ divides $38$. So if $y\ne1$ has odd order prime to $19$, then $y$ does not fix both $C$ and $a$.
+\end{lemma}
+\begin{proof}
+$\sigma'=y\sigma y^{-1}$ is an involutory homology with centre $yC=C$ and axis $ya=a$, so $\sigma'\sigma$ fixes $C$ and every point of $a$ and is $1$ or a $(C,a)$-homology (\cite[Lemma~3.2]{K15}). From $\sigma y^{-1}\sigma=y$ we get $\sigma y^{-1}=y\sigma$ and $\sigma'\sigma=y(\sigma y^{-1})\sigma=y^2$.
+\end{proof}
+
+\section{Collineations of prime order}\label{s:prime}
+
+\begin{proof}[Proof of Theorem~\ref{t:prime}]
+Let $x$ have prime order $p$ and $f$ fixed points. The other points lie in orbits of length $p$, so $f\equiv1561\pmod p$; on a fixed line the number of fixed points is $\equiv40\pmod p$, and a fixed point lies on $\equiv40\pmod p$ fixed lines. For $p=2$, $x$ is a homology (\cite[Lemma~3.2]{K15}). Let $p$ be odd. The fixed points and lines form a closed configuration.
+
+\emph{A fixed quadrangle.} Then $\Fix(x)$ is a subplane of order $m$; $m^2=39$ is impossible, so $m^2+m\le39$ and $m\le5$, and $m+1\equiv40$, i.e.\ $p\mid39-m$: $m=2$: $p=37$; $m=3$: $p=3$; $m=4$: $p\in\{5,7\}$; $m=5$: $p=17$. The numbers $(1561-f)/p$ are $42$, $516$, $308$, $220$, $90$.
+
+\emph{Three non-collinear fixed points $A,B,C$, but no quadrangle.} Every further fixed point lies on a side of the triangle; if $D\ne A,B$ on $AB$ and $E\ne A,C$ on $AC$ were fixed, $B,C,D,E$ would be a quadrangle. So the fixed points are a point $C$ and $a\ge2$ points of a line $l\not\ni C$, and since there are $a+1$ fixed lines, these are $l$ and the lines $CX$, $X$ fixed on $l$. A fixed point of $l$ lies on two fixed lines, so $p\mid38$, $p=19$, and $a\equiv40\pmod{19}$, $a\in\{2,21,40\}$, $f=a+1$, $(1561-f)/19=82,81,80$. For $a=21$ this is odd, which \cite[Lemma~2.4]{K15} and Lemma~\ref{l:norm} exclude. $a=2$ is the triangle type, $a=40$ a homology.
+
+\emph{Collinear fixed points.} If there are none, $p\mid1561$, $p\in\{7,223\}$, and $1561/p\in\{223,7\}$ is odd: excluded by \cite[Lemma~2.4]{K15} and Lemma~\ref{l:norm}. If there is exactly one fixed point $P$, there is exactly one fixed line $l$. If $P\in l$, the number $1$ of fixed lines through $P$ is $\equiv40$, so $p\mid39$, $p\in\{3,13\}$: type $F_1$. If $P\notin l$, it is $0\equiv40$, so $p=5$: type $A$. If there are $a\ge2$ fixed points, they lie on a line $l$, which is fixed; every other fixed line meets $l$ in a fixed point, and two of them meet in a fixed point, which lies on $l$; so all fixed lines other than $l$ pass through one point $P\in l$ (there are $a-1\ge1$ of them). A fixed point $\ne P$ of $l$ lies on the single fixed line $l$, so $1\equiv40$, $p\in\{3,13\}$, $a\equiv1\pmod p$, and $x$ is of type $F_a$; $a=40$ means that $x$ fixes $l$ pointwise and every line through $P$, an elation. No parity condition is available for $p=3,13$ (see after Lemma~\ref{l:norm}).
+
+The surviving types with $p\in\{5,7,17,19,37\}$ have $(1561-f)/p$ even ($308,312$; $220$; $90$; $82,80$; $42$). No other prime divides one of $39-m$ ($m\le5$), $38$, $39$, $40$, $1561$. The program \texttt{code/checks39.py} repeats this list.
+\end{proof}
+
+\section{The Sylow 2-subgroup}\label{s:syl2}
+
+\begin{proof}[Proof of Theorem~\ref{t:syl2}]
+$39\equiv7\pmod8$, and $3$ divides $39$ to an odd power with $3\not\equiv\pm1\pmod8$, so by~\cite[Theorem~1.2]{K15} $\Pi$ has no collineation group $\Z_2\times\Z_2$. By~\cite[Proposition~5.3(ii)]{K15} with $e=v_2(40)=3$, a Sylow $2$-subgroup $S$ is cyclic or generalised quaternion of order at most $8$. (Concretely, $|S|=16$ would give the sign form $\varphi=\langle8\rangle^5\oplus\langle16\rangle^{95}$ of dimension $100$ and discriminant $\equiv2$, and $\hil{39}2_3=(2/3)=-1$.)
+\end{proof}
+
+So a $2$-subgroup has a unique involution, and an element of order $4$ or $8$ has an involution among its powers.
+
+\section{Sylow subgroups of odd order}\label{s:sylodd}
+
+\begin{lemma}[orders of elements]\label{l:orders}
+There are no collineations of order $25$, $49$, $361$ or $27$. If $w$ has order $9$, then $w^3$ is of type $P_3$, $F_4$, $F_{13}$, $F_{22}$, $F_{31}$ or an elation. If $w$ has order $169$, then $w^{13}$ is an elation.
+\end{lemma}
+\begin{proof}
+Let $w$ have order $p^2$ and $x=w^p$. A point not fixed by $x$ has trivial stabiliser in $\langle w\rangle$ (every non-trivial subgroup contains $x$), so $p^2\mid1561-|\Fix(x)|$. For $p=5$: $1561-21=1540$ and $1561-1=1560$ are not divisible by $25$. For $p=7$: $49\nmid1540$. For $p=19$: $361\nmid1558,1520$. For $p=13$: $169\mid1561-a$ with $a\in\{1,14,27,40\}$ only for $a=40$. For $p=3$: $9\mid1548$ ($P_3$), and $9\mid1561-a$ iff $a\equiv4\pmod9$, i.e.\ $a\in\{4,13,22,31,40\}$.
+
+Let $w$ have order $27$ and $x=w^9$. If $x$ is of type $P_3$, $27\nmid1548$ (as above). Otherwise $x$ is of flag type or an elation with line $l_x$; the $1521$ points off $l_x$ are not fixed by $x$, so they form orbits of length $27$ of $\langle w\rangle$, but $27\nmid1521$.
+\end{proof}
+
+\begin{proposition}\label{p:small}
+Let $P$ be a $p$-subgroup of a collineation group of $\Pi$. If $p=37$ or $17$ then $|P|\le p$; if $p=7$ then $|P|\le7$.
+\end{proposition}
+\begin{proof}
+Let $z\in Z(P)$ have order $p$; $z$ is planar (Table~\ref{tab:types}), and $P$ acts on $\Pi_z$ with a kernel $K$ that fixes $\Pi_z$ pointwise. For $p=37$: $K$ has order dividing $37$ (Lemma~\ref{l:kernel}), and $P/K$ embeds in $\PGL(3,2)$, of order prime to $37$; so $|P|\le37$. For $p=17$: $|K|$ divides $34$ and $17\nmid|\PGL(3,5)|$. For $p=7$: $|K|$ divides $35$, the $7$-part of $|\PGammaL(3,4)|$ is $7$, so $|P|\le49$. There is no element of order $49$ (Lemma~\ref{l:orders}). Suppose $E\cong\Z_7^2$. Its kernel on $\Pi_z$ has order $\le7$ and contains $z$, so it is $\langle z\rangle$, and every $y\in E\setminus\langle z\rangle$ acts on $\Pi_z\cong\PG(2,4)$ as an element of order $7$, which fixes no point ($7\nmid|\PGammaL(3,4)|/21$). As $E$ is abelian, the same holds for any two of its eight subgroups of order $7$: their fixed subplanes (of order $4$) are disjoint and $E$-invariant. A point outside these $8\cdot21=168$ points has trivial stabiliser in $E$, so $49\mid1561-168=1393$, which is false.
+\end{proof}
+
+\begin{proposition}\label{p:five}
+A $5$-subgroup $P$ of a collineation group of $\Pi$ is $1$, $\Z_5$ or $\Z_5^2$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{l:orders} $P$ has exponent $\le5$; it suffices to show $|P|\le25$. Let $z\in Z(P)$ have order $5$. If $z$ is of type $P_4$, the kernel of $P$ on $\Pi_z$ has order dividing $35$ (Lemma~\ref{l:kernel}) and the $5$-part of $|\PGammaL(3,4)|$ is $5$, so $|P|\le25$. Let $z$ be of type $A$ with antiflag $(C,l)$; then $P$ fixes $C$ and $l$. Let $X\in l$. An element of order $5$ of $P_X$ fixes $C$ and $X$, so it is not of type $A$; hence all non-trivial elements of $P_X$ are of type $P_4$ (fixing $21$ points). If $|P_X|\ge25$, $P_X$ contains $E\cong\Z_5^2$ all of whose $24$ non-trivial elements fix $21$ points, and Burnside's lemma gives $(1561+24\cdot21)/25=2065/25\notin\Z$ orbits. So $|P_X|\le5$. As $z$ fixes no point of $l$, all $P$-orbits on the $40$ points of $l$ have length $\ge5$ and $\ge|P|/5$; if $|P|\ge125$ they would have length $\ge25$ and $40$ would be a sum of powers $\ge25$ of $5$.
+\end{proof}
+
+\begin{proposition}\label{p:nineteen}
+A $19$-subgroup $Q$ of a collineation group of $\Pi$ is $1$, $\Z_{19}$ or $\Z_{19}^2$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{l:orders} $Q$ has exponent $\le19$; we show $|Q|\le361$. Let $z\in Z(Q)$ have order $19$. We find a triangle $A,B,C$ fixed by $Q$: if $z$ is of type $T$, $Q$ permutes its three vertices and, being a $19$-group, fixes them; if $z$ is a $(C,a)$-homology, $Q$ fixes $C$ and $a$, and its orbits on the $40$ points of $a$ have length $1$ or $19$, so $Q$ fixes two points $A,B\in a$. Let $X$ be a point of $CA$ other than $C$, $A$. The orbit of $X$ lies in $CA\setminus\{C,A\}$, so its length is $\le19$. An element $g\ne1$ of $Q_X$ of order $19$ fixes the collinear points $C,A,X$ and the point $B\notin CA$; it is not of type $T$, so it is a homology, and as its fixed points are its centre and the points of its axis, the axis is $CA$ and the centre is $B$. So $Q_X$ is a group of $(B,CA)$-homologies and $|Q_X|\le19$ (\cite[Lemma~3.2]{K15}). Hence $|Q|\le19\cdot19$.
+\end{proof}
+
+\begin{lemma}\label{l:elgroup}
+There is no collineation group of order $169$ all of whose non-trivial elements are elations with a common axis, nor one whose non-trivial elements are elations with a common centre.
+\end{lemma}
+\begin{proof}
+Let $E$ be such a group with common axis $l$. For $X\in l$ let $E_X$ be the subgroup of elations in $E$ with centre $X$ (together with $1$); it is semiregular on the $39$ points $\ne X$ of a line $\ne l$ through $X$, so $|E_X|\le13$. If $E_X=1$ for some $X$, then $E$ is semiregular on the $39$ lines $\ne l$ through $X$ (an elation with axis $l$ and centre $Y\ne X$ fixes no line through $X$ other than $l$), so $169\mid39$, false. So $|E_X|=13$ for all $40$ points $X$, the $E_X$ intersect trivially, and $|E|\ge1+40\cdot12=481$. The second statement is the dual.
+\end{proof}
+
+\begin{proposition}\label{p:thirteen}
+A $13$-subgroup $T$ of a collineation group of $\Pi$ has order at most $169$; so $T\in\{1,\Z_{13},\Z_{169},\Z_{13}^2\}$.
+\end{proposition}
+\begin{proof}
+We use that the fixed points of an element $g$ of order $13$ are collinear, on the line $l_g$, and its fixed lines pass through $P_g$ (Theorem~\ref{t:prime}). $T$ fixes a point $P_0$ ($1561\equiv1$) and a line $l_0\ni P_0$ ($40\equiv1\pmod{13}$).
+
+(a) For $Y\notin l_0$, $T_Y$ is semiregular on $l_0\setminus\{P_0\}$: if $1\ne g\in T_Y$ fixed $X\in l_0\setminus\{P_0\}$, a power of $g$ of order $13$ would fix the non-collinear points $P_0,X,Y$. So $|T_Y|\le13$, and since the $T$-orbits off $l_0$ have length $\le1521<13^3$, $|T|\le13^3$.
+
+(b) Suppose $|T|=13^3$. Then every orbit off $l_0$ has length $169$ and $|T_Y|=13$ for every $Y\notin l_0$. No line $m\ne l_0$ through $P_0$ is $T$-invariant (the $39$ points of $m\setminus\{P_0\}$ would be a union of orbits of length $169$), so the $39$ lines $\ne l_0$ through $P_0$ form three $T$-orbits of length $13$. Let $m$ be one of these lines and $U=T_m$, of index $13$ and hence normal in $T$; so $U$ fixes the $13$ lines $m_1,\dots,m_{13}$ of the $T$-orbit of $m$, and the set of $U$-fixed lines through $P_0$ is a union of $T$-orbits: there are $f\in\{14,27,40\}$ of them. For $Y\in m_j\setminus\{P_0\}$, $T_Y$ fixes $P_0Y=m_j$, so $T_Y\le U$. If $U$ were cyclic, its subgroup of order $13$ would fix all $13\cdot39$ points of $\bigcup_j m_j\setminus\{P_0\}$, which are not collinear. So $U\cong\Z_{13}^2$, with subgroups $S_1,\dots,S_{14}$ of order $13$, $S_i$ of type $F_{a_i}$ with flag $(P_i,l_i)$. Each $S_i$ fixes $l_0,m_1,\dots,m_{13}$, so $P_i=P_0$ and $a_i\ge14$. Each point $Y\in m_j\setminus\{P_0\}$ is fixed by exactly one $S_i$ (namely $T_Y$), whose line is then $m_j$; and $S_i$ with $l_i=m_j$ fixes $a_i-1$ points of $m_j\setminus\{P_0\}$, while $S_i$ with $l_i\ne m_j$ fixes none. So $\sum_{l_i=m_j}(a_i-1)=39$ for each $j$, with $a_i-1\in\{13,26,39\}$. As there are $13$ lines and $14$ subgroups, either (i) each $m_j$ is $l_i$ for exactly one $S_i$, with $a_i=40$, and the fourteenth subgroup $S_*$ has $l_*\notin\{m_j\}$; or (ii) twelve $m_j$ have one $S_i$ with $a_i=40$ and one $m_j$ has two, with $a_i=14,27$. Counting pairs ($S_i$, line through $P_0$ fixed by $S_i$): a $U$-fixed line is fixed by all $14$ subgroups, any other by exactly one (its stabiliser has order $13$), so $\sum_ia_i=14f+(40-f)=40+13f$. In (ii), $\sum a_i=521$ and $f=37$; in (i), $\sum a_i=520+a_*$ and $f=37+(a_*-1)/13$. With $f\in\{14,27,40\}$, only (i) with $a_*=40$ and $f=40$ remains. Then all non-trivial elements of $U$ are elations with centre $P_0$, against Lemma~\ref{l:elgroup}.
+
+The last statement of Theorem~\ref{t:sylodd}(d) is Lemma~\ref{l:orders}.
+\end{proof}
+
+\begin{lemma}\label{l:three}
+Let $Q$ be a $3$-group of collineations.
+\begin{enumerate}
+\item[(a)] If $Q\ne1$ fixes a quadrangle pointwise, then $|Q|\le9$.
+\item[(b)] If $Q$ fixes three non-collinear points, then it fixes a quadrangle pointwise, so $|Q|\le9$.
+\item[(c)] If $Q$ fixes at least $5$ points of a line $l$, then $|Q|\le3$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\Fix(Q)$ is a subplane $\Sigma$. Each $g\in Q$ of order $3$ has $\Fix(g)\supseteq\Sigma$, so $g$ is of type $P_3$ and $\Sigma$ is a subplane of the plane $\Fix(g)$ of order $3$, which has no proper subplane (Bruck); so $\Fix(g)=\Sigma$. Every $1\ne h\in Q$ has a power of order $3$, so $\Fix(h)=\Sigma$, and $Q$ is semiregular on the $36$ points outside $\Sigma$ of a line of $\Sigma$: $|Q|\mid36$.
+
+(b) On the fixed line $AB$ the number of $Q$-fixed points is $\equiv40\equiv1\pmod3$ and $\ge2$, so there is a fixed $D\in AB\setminus\{A,B\}$; likewise $E\in AC\setminus\{A,C\}$. Then $B,C,D,E$ is a quadrangle.
+
+(c) Suppose $|Q|\ge9$ and let $Q_1\le Q$ have order $9$. An element $g\in Q_1$ of order $3$ fixes $\ge5$ points of $l$; it is not of type $P_3$ (a line fixed by a $P_3$ element is a line of its subplane and carries $4$ fixed points), so it is of flag type with line $l$ or an elation with axis $l$, and its fixed lines pass through a point $P_g\in l$. Let $X\in l$ be fixed by $Q_1$. As $9\nmid39$, some line $k\ne l$ through $X$ has a non-trivial stabiliser in $Q_1$; an element $g$ of order $3$ in it fixes the two lines $l,k$ through $X$, so $X=P_g$. Thus each of the $\ge5$ points of $l$ fixed by $Q_1$ is $P_g$ for some subgroup $\langle g\rangle$ of order $3$ of $Q_1$, different points for different subgroups; but $Q_1$ has at most $4$ subgroups of order $3$.
+\end{proof}
+
+\begin{proposition}\label{p:three}
+A $3$-subgroup $T$ of a collineation group of $\Pi$ has order at most $81$ and exponent at most $9$; if $T$ fixes two points or two lines, $|T|\le27$.
+\end{proposition}
+\begin{proof}
+The exponent is Lemma~\ref{l:orders}. $T$ fixes a point $P$ ($1561\equiv1\pmod3$) and a line $l\ni P$ ($40\equiv1$). The $T$-orbits on the $39$ points of $l\setminus\{P\}$ have lengths that are powers of $3$ with sum $39\not\equiv0\pmod9$, so some point $X_0$ has $|T:N|\le3$, $N=T_{X_0}$. $N$ fixes $P$, $X_0$, hence (by the congruence $\equiv1\pmod3$ on $l$) at least $4$ points of $l$. If it fixes $\ge5$, $|N|\le3$ by Lemma~\ref{l:three}(c). If it fixes exactly $4$, each of the other $36$ points $X$ of $l$ has $|N_X|\le3$ (as $N_X$ fixes $5$ points of $l$), so its $N$-orbit has length $\ge|N|/3$; if $|N|\ge81$, $36$ would be a sum of powers $\ge27$ of $3$. So $|N|\le27$ and $|T|\le81$. If $T$ fixes two points, take them as $P$ and $X_0$; then $N=T$. For two lines, dualise.
+\end{proof}
+
+Propositions~\ref{p:small}--\ref{p:three} prove Theorem~\ref{t:sylodd}.
+
+\section{Involutions and small groups}\label{s:inv}
+
+Let $\sigma$ be an involution, so a $(C,a)$-homology; it fixes $C$ and the $40$ points of $a$, and the line $a$ and the $40$ lines through $C$.
+
+\begin{lemma}\label{l:planar}
+No involution normalises a subgroup $\langle y\rangle$ with $y$ of type $P_4$ (of order $5$ or $7$) or of type $P_2$ (of order $37$).
+\end{lemma}
+\begin{proof}
+$\sigma$ permutes $\Pi_y=\Fix(y)$ and induces a collineation $\tau$ of $\Pi_y$ with $\tau^2=1$ whose fixed points are $\Pi_y\cap(\{C\}\cup a)$. If $\tau=1$, then $\Pi_y\subseteq\{C\}\cup a$, which contains no quadrangle. So $\tau$ is an involution of $\Pi_y\cong\PG(2,4)$ or $\PG(2,2)$, that is, a Baer involution (only for $\PG(2,4)$) or an elation. A Baer involution fixes a quadrangle, impossible as before. Let $\tau$ be an elation of $\Pi_y$ with centre $Z$ and axis $m$. Its fixed points are the $5$ (resp.\ $3$) points of $\Pi_y$ on $m$; at most one is $C$, so at least two lie on $a$, and then $m=a$ and $C$ is not among them, so all of them lie on $a$ and $C\notin\Pi_y$. The other $4$ (resp.\ $2$) lines of $\Pi_y$ through $Z$ are $\sigma$-invariant and $\ne a$, so they pass through $C$; two different lines through $C$ and $Z$ ($Z\in a$, so $Z\ne C$) are impossible.
+\end{proof}
+
+So no element of order $7$ or $37$, and no element of order $5$ of type $P_4$, commutes with or is inverted by an involution. An element $u$ of order $5$ commuting with $\sigma=(C,a)$ is therefore of type $A$; $u$ and $\sigma$ fix each other's distinguished point and line (\cite[Lemma~3.1]{K15}), so the antiflag of $u$ is $(C,a)$, and $u$ fixes no point of $a$.
+
+\begin{lemma}\label{l:z38}
+If an involution $\sigma=(C,a)$ commutes with an element $y$ of order $19$, then $y$ is a $(C,a)$-homology or of triangle type.
+\end{lemma}
+\begin{proof}
+Let $y$ be a $(Y,b)$-homology. $\sigma$ fixes $Y$ and $b$, and $y$ fixes $C$ and $a$. If $Y=C$, then $a$ is a $y$-fixed line not through the centre, so $a=b$; dually $b=a$ implies $Y=C$. Otherwise $Y\ne C$ is $\sigma$-fixed, so $Y\in a$, and $b\ne a$ is $\sigma$-fixed, so $C\in b$. Consider $\langle\sigma\rangle\times\langle y\rangle\cong\Z_{38}$. The points fixed by both are $C$, $Y$ and $a\cap b$; the other $38$ points of $a$ form $2$ orbits of length $19$ with stabiliser $\langle\sigma\rangle$; the other $38$ points of $b$ form $19$ orbits of length $2$ with stabiliser $\langle y\rangle$; and the remaining $1561-3-38-38=1482$ points form $39$ regular orbits. For a character of order $19$ with kernel $\langle\sigma\rangle$, $m=2+39=41$ is odd, so by \cite[Lemma~2.4]{K15} $39$ is a norm from $\Q(\zeta_{19})$ to $\Q(\zeta_{19})^+$, against Lemma~\ref{l:norm}.
+\end{proof}
+
+\begin{lemma}\label{l:d19}
+If an involution $\sigma=(C,a)$ inverts an element $y$ of order $19$, then $y$ is a $(C,a)$-homology.
+\end{lemma}
+\begin{proof}
+Let $D=\langle y,\sigma\rangle\cong D_{19}$ and $\chi$ its sign character, with kernel $\langle y\rangle$. A point fixed by $y$ but not by $\sigma$ has stabiliser $\langle y\rangle$, a point fixed by $\sigma$ but not by $y$ lies in an orbit of length $19$ (\cite[Lemma~3.5]{K15}), and there are $41-f_D$ such orbits, where $f_D=|\Fix(D)|$. So, with $f_y=|\Fix(y)|$, the sign form of Lemma~2.2 of~\cite{K15} is $\varphi_{\mathcal P}=\langle2\rangle^{s}\oplus\langle38\rangle^{r}$ with $s=(f_y-f_D)/2$ and $r=(1561-f_D-2s-19(41-f_D))/38$, and likewise for lines.
+
+If $y$ is of type $T$, $\sigma$ permutes its three vertices and fixes $1$ or $3$ of them, and the same number of sides. If it fixes $3$: $\varphi_{\mathcal P}=\varphi_{\mathcal L}=\langle38\rangle^{22}$, $m=22$, $d\equiv1$, and $\hil{39}{-1}_3=(-1/3)=-1$. If it fixes $1$: $\varphi=\langle2\rangle\oplus\langle38\rangle^{21}$, $m=22$, $d\equiv19$, and $\hil{39}{-19}_3=(-19/3)=(2/3)=-1$. Both contradict \cite[Lemmas~2.2, 2.3]{K15}.
+
+If $y$ is a $(Y,b)$-homology, $\sigma$ fixes $Y$ and $b$; as in the proof of Lemma~\ref{l:z38}, either $(Y,b)=(C,a)$, or $Y\in a$ and $C\in b$. In the latter case $y$ fixes $C$ (on its axis) and $a$ (through its centre), and by Lemma~\ref{l:inv} $y^2$, a $(Y,b)$-homology with $Y\ne C$, would be a $(C,a)$-homology.
+\end{proof}
+
+\begin{lemma}\label{l:elinv}
+No involution inverts an elation of order $3$ or $13$.
+\end{lemma}
+\begin{proof}
+Let $\sigma=(C,a)$ invert an elation $y$ of prime order $p\in\{3,13\}$ with centre $P$ and axis $l$; $\sigma$ fixes $P$ and $l$. So $P=C$ or $P\in a$, and $l=a$ or $C\in l$. Since $P\in l$ and $C\notin a$, there are three cases: (1) $l=a$; (2) $P=C$; (3) $P\in a$, $C\in l$, $l\ne a$. In case (3), $y$ fixes $C$ and $a$, which Lemma~\ref{l:inv} excludes. Case (2) is dual to case (1). In case (1), $D=\langle y,\sigma\rangle\cong D_p$, $y$ fixes the $40$ points of $a$, $D$ fixes the same $40$ points, $C$ lies in an orbit of length $p$, and the other $1521-p$ points form regular orbits; so $\varphi_{\mathcal P}=\langle2p\rangle^{r}$, $r=(1521-p)/(2p)$. On lines, $y$ fixes the $40$ lines through $P$ and $\sigma$ the line $a$ and the $40$ lines through $C$; $D$ fixes $a$ and $PC$; the other $38$ lines through $P$ form $19$ orbits of length $2$, the other $39$ lines through $C$ lie in $39$ orbits of length $p$ (one $\sigma$-fixed line in each), and the rest form $r_L=(1521-39p)/(2p)$ regular orbits; so $\varphi_{\mathcal L}=\langle2\rangle^{19}\oplus\langle2p\rangle^{r_L}$. For $p=3$: $r=253$, $r_L=234$, and the discriminants of $39\varphi_{\mathcal P}$ and $\varphi_{\mathcal L}$ are $\equiv39\cdot6\equiv26$ and $\equiv2$. For $p=13$: $r=58$, $r_L=39$, and the discriminants are $\equiv1$ and $\equiv2\cdot26\equiv13$. In both cases $39\varphi_{\mathcal P}\not\cong\varphi_{\mathcal L}$, against \cite[Lemma~2.2]{K15}.
+\end{proof}
+
+(The arithmetic of Lemmas~\ref{l:z38}--\ref{l:elinv} is repeated in \texttt{code/checks39.py}. Lemma~\ref{l:elinv} also follows from~\cite[Theorem~B]{KD}, since $39$ is not of the form $ps^2$.)
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:main}
+
+Let $G$ be a collineation group of $\Pi$ and $S$ a Sylow $2$-subgroup. If $S$ is cyclic (or trivial), $G$ has a normal $2$-complement by Burnside's transfer theorem~\cite[Theorem~7.6.1]{Gor}, which is solvable by Feit--Thompson~\cite{FT}; so $G$ is solvable. By Theorem~\ref{t:syl2} we may assume $S\cong Q_8$. Let $\sigma$ be its involution, a $(C,a)$-homology.
+
+\subsection*{Step 1: reduction to $G/O(G)\cong\SL(2,q)$, $q\in\{5,19\}$}
+
+By the Brauer--Suzuki theorem~\cite{BS}, $\bar\sigma=\sigma O(G)$ is central in $\bar G=G/O(G)$. Let $H=\bar G/\langle\bar\sigma\rangle$. Its Sylow $2$-subgroup is $Q_8/Z(Q_8)\cong\Z_2^2$, and $O(H)=1$: the preimage $M$ of $O(H)$ in $\bar G$ has the central Sylow $2$-subgroup $\langle\bar\sigma\rangle$, so $M=\langle\bar\sigma\rangle\times O(M)$, and $O(M)$ is normal of odd order in $\bar G$, hence trivial. By the theorem of Gorenstein and Walter~\cite{GW}, $H$ is $\Z_2^2$, or $\PSL(2,q)\le H\le\PGammaL(2,q)$ for an odd prime power $q$ ($A_7$ has a dihedral Sylow $2$-subgroup of order $8$). As the Sylow $2$-subgroup of $H$ has order $4$, $q\equiv\pm3\pmod8$, and $|H:\PSL(2,q)|$ is odd. If $H\cong\Z_2^2$ or $H\cong\PSL(2,3)\cong A_4$, then $\bar G$ (of order $8$ or $24$) and $G$ are solvable. Otherwise $q>3$ and the preimage $\bar L$ of $\PSL(2,q)$ in $\bar G$ is a central extension of $\PSL(2,q)$ by $\Z_2$ with Sylow $2$-subgroup $Q_8$; it is not $\Z_2\times\PSL(2,q)$ (whose Sylow $2$-subgroup is $\Z_2^3$), so $\bar L'$ is a perfect central extension of $\PSL(2,q)$ of order $2|\PSL(2,q)|$, and $\bar L\cong\SL(2,q)$ (the Schur multiplier of $\PSL(2,q)$ is $\Z_2$, as $q\ne9$).
+
+Write $q=r^f$. As $q\equiv\pm3\pmod8$, $f$ is odd and $r\equiv\pm3\pmod8$; and $r\in\pi(G)\subseteq\{3,5,7,13,17,19,37\}$ (Theorem~\ref{t:prime}), so $r\in\{3,5,13,19,37\}$. The $r$-part of $|\PSL(2,q)|$ is $q$, so by Theorem~\ref{t:sylodd} $q\in\{5,13,19,27,37\}$ ($3^5>81$, $r^3$ exceeds the bound for $r\ge5$).
+
+Let $K=C_G(\sigma)$. As $O(G)\langle\sigma\rangle$ is normal in $G$ with Sylow $2$-subgroup $\langle\sigma\rangle$, the Frattini argument gives $G=O(G)\,N_G(\langle\sigma\rangle)=O(G)K$, so $K/(K\cap O(G))\cong\bar G$ and $|\bar G|$ divides $|K|$. By Lemma~\ref{l:planar}, $7\nmid|K|$ and $37\nmid|K|$. Since $7$ divides $|\PSL(2,13)|=2^2\cdot3\cdot7\cdot13$ and $|\PSL(2,27)|=2^2\cdot3^3\cdot7\cdot13$, and $37$ divides $|\PSL(2,37)|$, we get $q\in\{5,19\}$. Then $q$ is prime, $\PGammaL(2,q)=\PGL(2,q)$, and $H$, of odd index over $\PSL(2,q)$ in it, is $\PSL(2,q)$. So $\bar G=\bar L\cong\SL(2,q)$ with $q\in\{5,19\}$.
+
+\subsection*{Step 2: the centraliser $K$ of $\sigma$}
+
+$K$ fixes $C$ and $a$. Let $K_a$ be the kernel of the action of $K$ on the points of $a$. By \cite[Lemma~3.2]{K15} its elements $\ne1$ are $(C,a)$-homologies, so $|K_a|$ divides $38$; it contains $\sigma$ in its centre, so $K_a\cong\Z_2$ or $\Z_{38}$ ($D_{19}$ has trivial centre). Let $\bar K=K/K_a$, which acts faithfully on $a$.
+
+(i) $S\le K$ is a Sylow $2$-subgroup of $K$, $S\cap K_a=\langle\sigma\rangle$, and the image $\bar S\cong\Z_2^2$ of $S$ is semiregular on $a$ (\cite[Lemma~5.2]{K15}); so are its conjugates, and the stabiliser in $\bar K$ of a point of $a$ has odd order.
+
+(ii) A Sylow $5$-subgroup $U$ of $K$ maps isomorphically into $\bar K$ ($|K_a|$ is prime to $5$). By Proposition~\ref{p:five} it has exponent $\le5$, and by the remark after Lemma~\ref{l:planar} its non-trivial elements have antiflag $(C,a)$ and fix no point of $a$. So $U$ is semiregular on $a$ and $|U|\mid40$: $|U|\le5$. Hence the stabiliser in $\bar K$ of a point of $a$ has order prime to $10$. Since $|K|_2=8$, $|K_a|_2=2$, and $5$ divides $|K/(K\cap O(G))|=|\SL(2,q)|$ but not $|K_a|$, we have $|\bar K|_2=4$ and $5\mid|\bar K|$; so every $\bar K$-orbit on $a$ has length divisible by $20$: $20$ or $40$.
+
+(iii) Let $\bar N$ be the image of $K\cap O(G)$ in $\bar K$, a normal subgroup of odd order. The image of $K_a$ in $K/(K\cap O(G))\cong\SL(2,q)$ is a cyclic normal subgroup containing $\bar\sigma$, hence equal to $\langle\bar\sigma\rangle$; so $\bar K/\bar N\cong\PSL(2,q)$, whose order is divisible by $5$. As $|\bar K|_5=|U|=5$, $\bar N$ is a $5'$-group. The $\bar N$-orbits inside a $\bar K$-orbit on $a$ all have the same length $d$, which is odd, prime to $5$ and divides $20$ or $40$; so $d=1$, $\bar N$ acts trivially on $a$, and $\bar N=1$. Thus $\bar K\cong\PSL(2,q)$.
+
+(iv) $K_a$ is cyclic and normal in $K$, so $K/C_K(K_a)$ is abelian; it is a quotient of the perfect group $\bar K$, so $K_a\le Z(K)$. Then $K=K'K_a$, $K'=K''$ is a perfect central extension of $\PSL(2,q)$, so $K'\cong\PSL(2,q)$ or $\SL(2,q)$; the first contains $\Z_2^2$, which does not exist in $G$ (Theorem~\ref{t:syl2}). So $L:=K'\cong\SL(2,q)$, $Z(L)=\langle\sigma\rangle$, and $K=L\times O(K_a)$ with $O(K_a)\in\{1,\Z_{19}\}$ a group of $(C,a)$-homologies. The normal subgroup $K\cap O(G)$ of $K$ has odd order $|K|/|\SL(2,q)|=|O(K_a)|$, and its projection to $L$ is a normal subgroup of odd order of $\SL(2,q)$, hence trivial; so $K\cap O(G)=O(K_a)$, i.e.\ $C_{O(G)}(\sigma)=O(K_a)$.
+
+(v) $L$ acts on $a$ as $\bar K\cong\PSL(2,q)$, with orbits of length $20$ or $40$. As $60/40$ and $3420/40$ are not integers, all orbits have length $20$: two orbits. So the only $L$-fixed point is $C$, and the only $L$-fixed line is $a$ (the $\sigma$-fixed points are $C$ and the points of $a$, the $\sigma$-fixed lines are $a$ and the lines $CX$, $X\in a$).
+
+(vi) If $q=19$, then $K_a=\Z_2$. Suppose $h\in K_a$ has order $19$, and let $x\in L$ have order $19$. Then $x\notin K_a$ is not a $(C,a)$-homology, so by Lemma~\ref{l:z38} it is of triangle type; as it fixes $C$ and the line $a\not\ni C$, its vertices are $C$ and two points $X,Y\in a$. The group $\langle x,h\rangle\cong\Z_{19}^2$ fixes $C,X,Y$, and as in the proof of Proposition~\ref{p:nineteen} it contains a $(Y,CX)$-homology of order $19$; this commutes with $\sigma$, against Lemma~\ref{l:z38}. In particular, for $q=19$ the elements of order $19$ of $L$ are of triangle type.
+
+\subsection*{Step 3: the normal subgroup $N=O(G)$}
+
+By Step 1 and Step 2, $G=NK=NL$ and $N\cap L\le C_N(\sigma)\cap L=O(K_a)\cap L=1$, so $G=N\rtimes L$.
+
+\begin{lemma}\label{l:claimA}
+Let $R\le N$ be an abelian normal subgroup of $G$ inverted by $\sigma$. Then $R=1$.
+\end{lemma}
+\begin{proof}
+Suppose not, let $r$ be a prime dividing $|R|$ (so $r$ is odd) and $V$ the subgroup of elements of order dividing $r$ of $R$; $V\ne1$ is elementary abelian, normal in $G$, and inverted by $\sigma$. $L$ acts on $V$ by conjugation, and $\sigma$ acts as $-1\ne1$, so the kernel is a normal subgroup of $L\cong\SL(2,q)$ not containing $\sigma$, hence trivial. So $L$ embeds in $\GL(k,r)$, $k$ the rank of $V$; as $L$ is non-abelian with $5\mid|L|$, $k\ge2$, and $k\ge4$ if $r\in\{3,13\}$ (both have order $4$ modulo $5$). Every $y\in V\setminus\{1\}$ is inverted by $\sigma$.
+
+$r=7,37$: impossible by Lemma~\ref{l:planar}. $r=5$: by Lemma~\ref{l:planar} all $y\in V\setminus\{1\}$ are of type $A$; they commute, so all have the same antiflag $(C',l')$ (\cite[Lemma~3.1]{K15}), and $V$ is semiregular on the $40$ points of $l'$; so $|V|\le5$, against $k\ge2$. $r=17$: $k\le1$ by Theorem~\ref{t:sylodd}(a). $r=13$: $k\le2$ by Proposition~\ref{p:thirteen}. $r=19$: by Lemma~\ref{l:d19} $V$ is a group of $(C,a)$-homologies, so $|V|\le19$.
+
+$r=3$: $\Fix(V)$ is non-empty ($1561\equiv1\pmod3$), $|\Fix(V)|\equiv1\pmod3$, and $\Fix(V)$ is $L$-invariant as $V$ is normal in $G$; likewise for the set of $V$-fixed lines. Suppose first that some $y\in V$ of order $3$ is of flag type or an elation, with flag $(P_y,l_y)$. Then $\Fix(V)\subseteq l_y$. If $|\Fix(V)|\ge2$, the line spanned by $\Fix(V)$ is $L$-invariant, so it is $a$ (Step~2(v)), and $\Fix(V)$ is a union of $L$-orbits on $a$; it has $20$ or $40$ points, and $|\Fix(V)|\equiv1$ forces $\Fix(V)=a$. Then every element of $V$ fixes $a$ pointwise, so (having order $3\nmid38$) is an elation with axis $a$ inverted by $\sigma$, against Lemma~\ref{l:elinv}. So $\Fix(V)$ is a single $L$-fixed point, $\Fix(V)=\{C\}$. Dually, the $V$-fixed lines all pass through $P_y$; if there are at least two, their common point is $L$-invariant, hence $C$, and they form $20$ or $40$ lines through $C$, so all $40$; then the elements of $V$ are elations with centre $C$, against Lemma~\ref{l:elinv}. So $a$ is the only $V$-fixed line. In particular $y$ fixes $C$ and $a$, against Lemma~\ref{l:inv}. Hence all elements $\ne1$ of $V$ are of type $P_3$ and fix $13$ points; Burnside's lemma gives $13+1548/3^k$ orbits, so $3^k\mid1548=2^2\cdot3^2\cdot43$ and $k\le2$, against $k\ge4$.
+\end{proof}
+
+\emph{Case $K_a=\Z_2$} (always if $q=19$). Then $C_N(\sigma)=1$, so $\sigma$ induces a fixed-point-free automorphism of order $2$ of $N$; hence $N$ is abelian and inverted by $\sigma$~(see~\cite[Ch.~10]{Gor}), and $N=1$ by Lemma~\ref{l:claimA}. So $G=L\cong\SL(2,5)$ or $\SL(2,19)$.
+
+\emph{Case $K_a=\Z_{38}$} (so $q=5$). Let $C_N(\sigma)=O(K_a)=\langle h\rangle$, $h$ a $(C,a)$-homology of order $19$. For a prime $r\ne19$, $O_r(N)$ is normal in $G$ and $C_{O_r(N)}(\sigma)\le O_r(N)\cap\langle h\rangle=1$, so as before $O_r(N)$ is abelian and inverted by $\sigma$, and $O_r(N)=1$ by Lemma~\ref{l:claimA}. As $N\ni h$ is a non-trivial solvable group, its Fitting subgroup is $T:=O_{19}(N)\ne1$ and $C_N(T)\le T$. By Proposition~\ref{p:nineteen}, $T\cong\Z_{19}$ or $\Z_{19}^2$, in particular abelian, so $C_N(T)=T$. $L$ acts on $T$ with kernel $1$, $\langle\sigma\rangle$ or $L$.
+\begin{itemize}
+\item Kernel $1$: $\Aut(\Z_{19})$ is abelian, so $T\cong\Z_{19}^2$ and $L\cong\SL(2,5)$ embeds in $\GL(2,19)$. The image of $\sigma$ is an involution commuting with the image of $L$; if it were not $-1$, its centraliser would be a diagonal torus, which is abelian. So $\sigma$ inverts $T$, $C_T(\sigma)=1$ and $h\notin T$. Then $T\langle h\rangle$ is a $19$-group of order $19^3$, against Proposition~\ref{p:nineteen}.
+\item Kernel $\langle\sigma\rangle$: then $A_5\cong L/\langle\sigma\rangle$ embeds in $\Aut(T)$, so $T\cong\Z_{19}^2$ and $A_5\le\GL(2,19)$. A Klein four-subgroup of $\GL(2,19)$ is simultaneously diagonalisable and so equals $\{\pm1,\pm\mathrm{diag}(1,-1)\}$, which contains the central element $-1$; but $A_5$ has a Klein four-subgroup and trivial centre.
+\item Kernel $L$: then $\sigma$ centralises $T$, so $T\le C_N(\sigma)=\langle h\rangle$ and $T=\langle h\rangle$. $N/T=N/C_N(T)$ embeds in $\Aut(\Z_{19})$ and is cyclic; $L$ is perfect and $\Aut(N/T)$ is abelian, so $L$ acts trivially on $N/T$: $[N,L]\le T$ and $[T,L]=1$. By the three subgroups lemma (see~\cite[Ch.~2]{Gor}), $[[L,L],N]=1$, i.e.\ $L$ centralises $N$. Then $\sigma$ centralises $N$, so $N=C_N(\sigma)=\langle h\rangle$.
+\end{itemize}
+So $G=\langle h\rangle\times L\cong\Z_{19}\times\SL(2,5)$.
+
+The remaining statements of Theorem~\ref{t:main}: $\sigma$ is central because $N$ is trivial or $\langle h\rangle$, which centralises $\sigma$; $G=NK$ fixes $C$ and $a$; the orbits of $L$ on $a$ are Step~2(v); the elements of order $5$ lie in $K$ and are covered by the remark after Lemma~\ref{l:planar}; the factor $\Z_{19}$ is $\langle h\rangle$; the elements of order $19$ of $\SL(2,19)$ are Step~2(vi). This completes the proof of Theorem~\ref{t:main}, and Corollary~\ref{c:aut} is the case $G=\Aut\Pi$. \qed
+
+\section{Remarks}\label{s:remarks}
+
+\begin{remark}[what is not excluded]
+We have not excluded any of $\SL(2,5)$, $\SL(2,5)\times\Z_{19}$, $\SL(2,19)$, nor the solvable groups $Q_8$ and $\SL(2,3)$, nor elations of order $3$ or $13$ (Table~\ref{tab:types}), nor the groups $\Z_{169}$, $\Z_{13}^2$, $\Z_5^2$, $\Z_{19}^2$ and $3$-groups of order $81$. The parity and sign arguments of Sections~\ref{s:prime}--\ref{s:inv} give no information about elements of order $3$ and $13$ (see after Lemma~\ref{l:norm}), and many of the forms that arise for $Q_8$ and $\SL(2,5)$ have even multiplicities because $16\mid n^2-1=1520$; so further progress on the exceptional groups probably needs a search over orbit matrices.
+\end{remark}
+
+\begin{remark}[comparison with $\PG(2,q)$]
+The steps of the proof of Theorem~\ref{t:main} that use only geometry hold in $\PG(2,q)$ as well; for instance $\SL(2,5)$ with a central homology and antiflag elements of order $5$ occurs in $\PG(2,19)$ and $\PG(2,11)$. What excludes more for $n=39$ are arithmetic facts about $39$: it is not a square, it is not a norm from $\Q(\zeta_p)$ to $\Q(\zeta_p)^+$ for $p=5,7,19,37$ (Lemma~\ref{l:norm}), $9\nmid39$ (Lemma~\ref{l:three}(c)), $40>14$ (Lemma~\ref{l:elgroup}), and the absence of a Klein four-group.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{Baer} R.~Baer, Projectivities with fixed points on every line of the plane, \emph{Bull. Amer. Math. Soc.} 52 (1946), 273--286.
+\bibitem{Block} R.~E.~Block, On the orbits of collineation groups, \emph{Math. Z.} 96 (1967), 33--49.
+\bibitem{BS} R.~Brauer and M.~Suzuki, On finite groups of even order whose $2$-Sylow group is a quaternion group, \emph{Proc. Nat. Acad. Sci. U.S.A.} 45 (1959), 1757--1759.
+\bibitem{Bru} R.~H.~Bruck, Difference sets in a finite group, \emph{Trans. Amer. Math. Soc.} 78 (1955), 464--481.
+\bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
+\bibitem{Dem} P.~Dembowski, \emph{Finite Geometries}, Springer, 1968.
+\bibitem{FT} W.~Feit and J.~G.~Thompson, Solvability of groups of odd order, \emph{Pacific J. Math.} 13 (1963), 775--1029.
+\bibitem{Gill} N.~Gill, Transitive projective planes and insoluble groups, \emph{Trans. Amer. Math. Soc.} 368 (2016), 3017--3057; arXiv:0903.3302.
+\bibitem{Gor} D.~Gorenstein, \emph{Finite Groups}, Harper \& Row, 1968.
+\bibitem{GW} D.~Gorenstein and J.~H.~Walter, The characterization of finite groups with dihedral Sylow $2$-subgroups I, II, III, \emph{J. Algebra} 2 (1965), 85--151, 218--270, 354--393.
+\bibitem{Ho88} C.~Y.~Ho, Projective planes of order 15 and other odd composite orders, \emph{Geom. Dedicata} 27 (1988), 49--64.
+\bibitem{Ho90} C.~Y.~Ho, On the order of a finite projective plane and its collineation group, in: \emph{Finite geometries and combinatorial designs}, Contemp. Math. 111 (1990), 299--301.
+\bibitem{HugI} D.~R.~Hughes, Generalized incidence matrices over group algebras, \emph{Illinois J. Math.} 1 (1957), 545--551.
+\bibitem{HugT} D.~R.~Hughes, Collineations and generalized incidence matrices, \emph{Trans. Amer. Math. Soc.} 86 (1957), 284--296.
+\bibitem{Kan} W.~M.~Kantor, On the structure of collineation groups of finite projective planes, \emph{Proc. London Math. Soc.} (3) 32 (1976), 385--402, doi:10.1112/plms/s3-32.3.385.
+\bibitem{K15} Y.~Kobayashi, The collineation group of a projective plane of order 15, 2026, \url{https://github.com/yudaikobayashi/projective-plane-order-15-collineation-group} (not peer reviewed).
+\bibitem{K35} Y.~Kobayashi, The collineation group of a projective plane of order 35, 2026, \url{https://github.com/yudaikobayashi/projective-plane-order-35-collineation-group} (not peer reviewed).
+\bibitem{KD} Y.~Kobayashi, Dihedral and 2-groups of collineations of projective planes: conditions from sign characters and from the real cyclotomic field, 2026, \url{https://github.com/yudaikobayashi/projective-planes-dihedral-collineations} (not peer reviewed).
+\bibitem{Lenz} H.~Lenz, Quadratische Formen und Kollineationsgruppen, \emph{Arch. Math.} 13 (1962), 110--119.
+\bibitem{Sif} J.~\v{S}iftar, A note on the hypothetical projective plane of order 39, \emph{Rad Hrvat. Akad. Znan. Umjet. Mat. Znan.} 15 (491) (2005), 9--12.
+\end{thebibliography}
+
+\end{document}

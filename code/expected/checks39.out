@@ -1,0 +1,81 @@
+self-test (product formula, small isometries): ok
+
+[1] Collineations of prime order: candidate fixed structures, m = (v - f)/p, parity test
+ p = 3: ord_p(3) = -, ord_p(13) = 1, 39 not a norm via none
+    subplane of order 3                f =   13  m =  516  allowed
+    flag type F_1                      f =    1  m =  520  allowed
+    flag type F_4                      f =    4  m =  519  allowed
+    flag type F_7                      f =    7  m =  518  allowed
+    flag type F_10                     f =   10  m =  517  allowed
+    flag type F_13                     f =   13  m =  516  allowed
+    flag type F_16                     f =   16  m =  515  allowed
+    flag type F_19                     f =   19  m =  514  allowed
+    flag type F_22                     f =   22  m =  513  allowed
+    flag type F_25                     f =   25  m =  512  allowed
+    flag type F_28                     f =   28  m =  511  allowed
+    flag type F_31                     f =   31  m =  510  allowed
+    flag type F_34                     f =   34  m =  509  allowed
+    flag type F_37                     f =   37  m =  508  allowed
+    flag type F_40 (elation)           f =   40  m =  507  allowed
+ p = 5: ord_p(3) = 4, ord_p(13) = 4, 39 not a norm via [3, 13]
+    subplane of order 4                f =   21  m =  308  allowed
+    antiflag                           f =    1  m =  312  allowed
+ p = 7: ord_p(3) = 6, ord_p(13) = 2, 39 not a norm via [3, 13]
+    subplane of order 4                f =   21  m =  220  allowed
+    no fixed point                     f =    0  m =  223  excluded (m odd)
+ p = 13: ord_p(3) = 3, ord_p(13) = -, 39 not a norm via none
+    flag type F_1                      f =    1  m =  120  allowed
+    flag type F_14                     f =   14  m =  119  allowed
+    flag type F_27                     f =   27  m =  118  allowed
+    flag type F_40 (elation)           f =   40  m =  117  allowed
+ p = 17: ord_p(3) = 16, ord_p(13) = 4, 39 not a norm via [3, 13]
+    subplane of order 5                f =   31  m =   90  allowed
+ p = 19: ord_p(3) = 18, ord_p(13) = 18, 39 not a norm via [3, 13]
+    C plus 2 points of a line          f =    3  m =   82  allowed
+    C plus 21 points of a line         f =   22  m =   81  excluded (m odd)
+    C plus 40 points of a line         f =   41  m =   80  allowed
+ p = 37: ord_p(3) = 18, ord_p(13) = 36, 39 not a norm via [3, 13]
+    subplane of order 2                f =    7  m =   42  allowed
+ p = 223: ord_p(3) = 222, ord_p(13) = 74, 39 not a norm via [3, 13]
+    no fixed point                     f =    0  m =    7  excluded (m odd)
+
+[2] Sylow 2: |S| = 16 would give phi = <8>^5 + <16>^95
+  39*phi isometric to phi: False
+  (39,2)_3 = -1  (39,2)_13 = -1
+
+[3] Dihedral groups <y> x| <sigma>, sign character with kernel <y> (Lemma sign of the order-15 paper)
+  order 19, triangle, sigma fixes 3 vertices    dim 22/22  39*phi_P ~ phi_L: False
+  order 19, triangle, sigma fixes 1 vertex      dim 22/22  39*phi_P ~ phi_L: False
+  order 3, elation with axis a                  dim 253/253  39*phi_P ~ phi_L: False
+  order 13, elation with axis a                 dim 58/58  39*phi_P ~ phi_L: False
+  Z38 (homology of order 19 with Y on a, C on b, and sigma): m = 41 (odd)
+
+[4] Counting arguments
+  elements of order 25: 25 | 1540 or 1560? False False
+  elements of order 49: 49 | 1540? False
+  elements of order 361: 361 | 1558 or 1520? False False
+  elements of order 27: 27 | 1548 (P3) or 27 | 1521 (off the line)? False False
+  elements of order 9: w^3 = F_a needs a = 1 mod 3 and 9 | 1561 - a: [4, 13, 22, 31, 40] ; P3: 9 | 1548: True
+  elements of order 169: w^13 = F_a needs 169 | 1561 - a: [40]
+  Z7^2: 49 | 1561 - 8*21 = 1393? False
+  Z5^2 with all 24 elements fixing 21 points: (1561 + 24*21)/25 = 413/5
+  Z3^1 with all elements planar: number of orbits 13 + 1548/3^1 = 529
+  Z3^2 with all elements planar: number of orbits 13 + 1548/3^2 = 185
+  Z3^3 with all elements planar: number of orbits 13 + 1548/3^3 = 211/3
+  Z3^4 with all elements planar: number of orbits 13 + 1548/3^4 = 289/9
+  3-group: 36 as a sum of powers of 3 that are >= 27: False
+  Sylow 13, |T| = 13^3: sum of a_i = 40 + 13 f with f in {14, 27, 40}:
+     (i) 13 elations + a*, a* = 1: f = 37
+     (i) 13 elations + a*, a* = 14: f = 38
+     (i) 13 elations + a*, a* = 27: f = 39
+     (i) 13 elations + a*, a* = 40: f = 40
+     (ii) 12 elations + F_14 + F_27: f = 37
+  Lemma A: 1 + 40*12 = 481 > 169
+
+[5] Theorem S: q = r^f with r odd in pi(G), f odd, q = +-3 mod 8, r^f within the Sylow bound, q > 3
+  q =  27  |PSL(2,q)| =   9828 = 2^2*3^3*7*13  primes allowed: True  7 or 37 divides: True
+  q =   5  |PSL(2,q)| =     60 = 2^2*3*5  primes allowed: True  7 or 37 divides: False
+  q =  13  |PSL(2,q)| =   1092 = 2^2*3*7*13  primes allowed: True  7 or 37 divides: True
+  q =  19  |PSL(2,q)| =   3420 = 2^2*3^2*5*19  primes allowed: True  7 or 37 divides: False
+  q =  37  |PSL(2,q)| =  25308 = 2^2*3^2*19*37  primes allowed: True  7 or 37 divides: True
+  orbits of PSL(2,5) and PSL(2,19) on 40 points, lengths 20 or 40: 60/40, 3420/40 integral? False False
